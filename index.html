@@ -3,105 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎄 Новогодний Тетрис 🎅</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>🎄 Игровой Портал 🎅</title>
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <canvas id="bg"></canvas>
 
-  <!-- Главное меню -->
-  <div id="menu-overlay" class="overlay">
+  <!-- ЭКРАН 1: Выбор игры -->
+  <div id="screen-games" class="screen">
+    <div class="menu-box" style="width: 600px; max-width: 95vw;">
+      <h1 class="menu-title">🎮 Выберите игру 🎮</h1>
+      <p class="menu-subtitle">Во что будем играть сегодня?</p>
+      <div class="game-grid">
+        <button class="game-card" onclick="app.selectGame('tetris')">
+          <span class="game-icon">🧱</span>
+          <span class="game-name">Тетрис</span>
+        </button>
+        <button class="game-card" onclick="app.selectGame('tanks')">
+          <span class="game-icon">🚜</span>
+          <span class="game-name">Танчики</span>
+        </button>
+        <button class="game-card" onclick="app.selectGame('mario')">
+          <span class="game-icon">🍄</span>
+          <span class="game-name">Супер Марио</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: Авторизация -->
+  <div id="screen-auth" class="screen hidden">
     <div class="menu-box">
-            <!-- ... выше кнопок ... -->
-      <p class="menu-subtitle">Собирай линии, запускай салюты<br>и помоги Деду Морозу!</p>
-      
-      <!-- НОВОЕ ПОЛЕ -->
+      <h1 class="menu-title">🎄 Вход 🎅</h1>
+      <p class="menu-subtitle">Введите Email для входа или регистрации</p>
       <div class="email-container">
-        <input type="email" id="email-input" placeholder="Введите ваш Email" autocomplete="email">
+        <input type="email" id="email-input" placeholder="Ваш Email" autocomplete="email">
       </div>
-
+      <div class="email-error" id="email-error" style="display: none; color: #ff4d4d; margin-bottom: 15px;"></div>
       <div class="menu-buttons">
-        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
+        <button id="btn-login" class="menu-btn primary">Войти</button>
+        <button onclick="app.showScreen('screen-games')" class="menu-btn secondary">Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 3: Меню игры -->
+  <div id="screen-menu" class="screen hidden">
+    <div class="menu-box">
+      <h1 class="menu-title" id="game-menu-title">🎮 Игра</h1>
+      <p class="menu-subtitle">Привет, <span id="user-email-display" style="color:#ffd700;"></span>!</p>
+      <div class="menu-buttons">
+        <button id="btn-play" class="menu-btn primary">▶ Играть</button>
         <button id="btn-leaderboard" class="menu-btn secondary">🏆 Рейтинг</button>
-        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
-      </div>
-        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
-        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
-      </div>
-      <h1 class="menu-title">🎄 Новогодний<br>Тетрис 🎅</h1>
-      <p class="menu-subtitle">Собирай линии, запускай салюты<br>и помоги Деду Морозу!</p>
-      <div class="menu-buttons">
-        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
-        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
-      </div>
-      <div class="menu-footer">
-        <span id="sound-toggle" class="sound-toggle">🔊 Звук вкл</span>
+        <button id="btn-back-games" class="menu-btn secondary">⬅ К выбору игр</button>
+        <button id="btn-logout" class="menu-btn secondary" style="border-color: #ff4d4d; color: #ff4d4d;">🚪 Выйти из аккаунта</button>
       </div>
     </div>
   </div>
 
-  <!-- Игровой интерфейс -->
-  <div id="app" class="app hidden">
-    <div id="board-wrap">
-      <canvas id="game"></canvas>
-      <div id="overlay" class="hidden"></div>
+  <!-- ЭКРАН 4: Сама игра -->
+  <div id="screen-game" class="screen hidden">
+    <div id="game-container">
+      <div id="game-ui-top">
+        <span id="game-score">Очки: 0</span>
+        <button onclick="app.stopGame()" class="btn-small">В меню</button>
+      </div>
+      <!-- Сюда игры будут рисовать графику -->
+      <canvas id="game-canvas"></canvas>
     </div>
-
-    <aside id="panel">
-      <div class="panel-block">
-        <div class="label">Счёт</div>
-        <div class="value" id="score">0</div>
-      </div>
-
-      <div class="panel-block row2">
-        <div>
-          <div class="label">Уровень</div>
-          <div class="value small" id="level">1</div>
-        </div>
-        <div>
-          <div class="label">Линии</div>
-          <div class="value small" id="lines">0</div>
-        </div>
-      </div>
-
-      <div class="panel-block">
-        <div class="label">Далее</div>
-        <canvas id="next-canvas" width="140" height="210"></canvas>
-      </div>
-
-      <div class="panel-block">
-        <div class="label">Хранилище (C)</div>
-        <canvas id="hold-canvas" width="140" height="70"></canvas>
-      </div>
-
-      <div class="panel-block controls-list">
-        <div><kbd>←</kbd> <kbd>→</kbd> — движение</div>
-        <div><kbd>↓</kbd> — ускорить</div>
-        <div><kbd>↑</kbd> / <kbd>X</kbd> — поворот</div>
-        <div><kbd>Z</kbd> — поворот назад</div>
-        <div><kbd>Space</kbd> — сброс</div>
-        <div><kbd>C</kbd> — хранилище</div>
-        <div><kbd>P</kbd> — пауза</div>
-      </div>
-
-      <button id="sound-btn">🔊 Звук вкл</button>
-    </aside>
   </div>
+
   <!-- Модальное окно рейтинга -->
   <div id="leaderboard-modal" class="modal hidden">
     <div class="modal-content">
       <h2 class="menu-title" style="font-size: 28px; margin-bottom: 20px;">🏆 Таблица лидеров</h2>
-      <div id="leaderboard-list" class="leaderboard-list">
-        <!-- Сюда будут загружаться данные -->
-        Загрузка...
-      </div>
-      <button id="btn-close-leaderboard" class="menu-btn primary" style="margin-top: 20px;">Закрыть</button>
+      <div id="leaderboard-list" class="leaderboard-list">Загрузка...</div>
+      <button onclick="document.getElementById('leaderboard-modal').classList.add('hidden')" class="menu-btn primary" style="margin-top: 20px;">Закрыть</button>
     </div>
   </div>
-  <script src="game.js"></script>
-  <script src="menu.js"></script>
+
+  <script src="games/tetris.js"></script>
+  <script src="games/tanks.js"></script>
+  <script src="games/mario.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
