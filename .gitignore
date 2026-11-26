@@ -1,0 +1,11 @@
+# Зависимости
+node_modules/
+
+# База данных (важно, чтобы не залить email пользователей)
+*.sqlite
+*.db
+
+# Логи и системные файлы
+npm-debug.log*
+.DS_Store
+Thumbs.db

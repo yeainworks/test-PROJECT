@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Новогодний Тетрис 🎅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <!-- Главное меню -->
+  <div id="menu-overlay" class="overlay">
+    <div class="menu-box">
+            <!-- ... выше кнопок ... -->
+      <p class="menu-subtitle">Собирай линии, запускай салюты<br>и помоги Деду Морозу!</p>
+      
+      <!-- НОВОЕ ПОЛЕ -->
+      <div class="email-container">
+        <input type="email" id="email-input" placeholder="Введите ваш Email" autocomplete="email">
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
+        <button id="btn-leaderboard" class="menu-btn secondary">🏆 Рейтинг</button>
+        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
+      </div>
+        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
+        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
+      </div>
+      <h1 class="menu-title">🎄 Новогодний<br>Тетрис 🎅</h1>
+      <p class="menu-subtitle">Собирай линии, запускай салюты<br>и помоги Деду Морозу!</p>
+      <div class="menu-buttons">
+        <button id="btn-start" class="menu-btn primary">🎮 Начать игру</button>
+        <button id="btn-exit" class="menu-btn secondary">🚪 Выйти</button>
+      </div>
+      <div class="menu-footer">
+        <span id="sound-toggle" class="sound-toggle">🔊 Звук вкл</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Игровой интерфейс -->
+  <div id="app" class="app hidden">
+    <div id="board-wrap">
+      <canvas id="game"></canvas>
+      <div id="overlay" class="hidden"></div>
+    </div>
+
+    <aside id="panel">
+      <div class="panel-block">
+        <div class="label">Счёт</div>
+        <div class="value" id="score">0</div>
+      </div>
+
+      <div class="panel-block row2">
+        <div>
+          <div class="label">Уровень</div>
+          <div class="value small" id="level">1</div>
+        </div>
+        <div>
+          <div class="label">Линии</div>
+          <div class="value small" id="lines">0</div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="label">Далее</div>
+        <canvas id="next-canvas" width="140" height="210"></canvas>
+      </div>
+
+      <div class="panel-block">
+        <div class="label">Хранилище (C)</div>
+        <canvas id="hold-canvas" width="140" height="70"></canvas>
+      </div>
+
+      <div class="panel-block controls-list">
+        <div><kbd>←</kbd> <kbd>→</kbd> — движение</div>
+        <div><kbd>↓</kbd> — ускорить</div>
+        <div><kbd>↑</kbd> / <kbd>X</kbd> — поворот</div>
+        <div><kbd>Z</kbd> — поворот назад</div>
+        <div><kbd>Space</kbd> — сброс</div>
+        <div><kbd>C</kbd> — хранилище</div>
+        <div><kbd>P</kbd> — пауза</div>
+      </div>
+
+      <button id="sound-btn">🔊 Звук вкл</button>
+    </aside>
+  </div>
+  <!-- Модальное окно рейтинга -->
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 class="menu-title" style="font-size: 28px; margin-bottom: 20px;">🏆 Таблица лидеров</h2>
+      <div id="leaderboard-list" class="leaderboard-list">
+        <!-- Сюда будут загружаться данные -->
+        Загрузка...
+      </div>
+      <button id="btn-close-leaderboard" class="menu-btn primary" style="margin-top: 20px;">Закрыть</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
