@@ -63,13 +63,17 @@
   </div>
 
   <!-- ЭКРАН 4: Сама игра -->
+  <!-- ЭКРАН 4: Сама игра -->
   <div id="screen-game" class="screen hidden">
     <div id="game-container">
       <div id="game-ui-top">
         <span id="game-score">Очки: 0</span>
-        <button onclick="app.stopGame()" class="btn-small">В меню</button>
+        <div>
+          <!-- НОВАЯ КНОПКА РЕСТАРТА -->
+          <button id="btn-restart" class="btn-small" style="background: #4caf50; margin-right: 10px; display: none;">🔄 Заново</button>
+          <button onclick="app.stopGame()" class="btn-small">В меню</button>
+        </div>
       </div>
-      <!-- Сюда игры будут рисовать графику -->
       <canvas id="game-canvas"></canvas>
     </div>
   </div>
